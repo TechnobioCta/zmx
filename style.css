@@ -1,0 +1,210 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0f0f0f;
+  color: #fff;
+  overflow-x: hidden;
+  transition: 0.4s;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.navbar h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #e63946;
+}
+
+/* HEADER (PARALLAX) */
+.parallax {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.9)),
+              url('https://images.unsplash.com/photo-1505842465776-3acdd0c1c4c4') center/cover fixed;
+  text-align: center;
+}
+
+.parallax h1 {
+  font-size: 5rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.parallax p {
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+.parallax button {
+  margin-top: 20px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #e63946;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.parallax button:hover {
+  transform: scale(1.1);
+  background: #ff4d5a;
+}
+
+/* SECTIONS */
+section {
+  padding: 100px 10%;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+/* GRID CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+}
+
+.card:hover {
+  transform: scale(1.1);
+  background: #222;
+}
+
+.card.active {
+  background: #e63946;
+  transform: scale(1.15);
+}
+
+/* TIMELINE */
+.timeline {
+  border-left: 3px solid #e63946;
+  padding-left: 20px;
+}
+
+.timeline-item {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  background: #e63946;
+  border-radius: 50%;
+}
+
+/* ANIMAÇÃO SCROLL */
+.fade {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 1s;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* CURSOR PERSONALIZADO */
+.cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e63946;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: 0.1s;
+  z-index: 2000;
+}
+
+/* BOTÃO DARK MODE */
+#themeToggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #e63946;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* DARK MODE */
+.dark {
+  background: #ffffff;
+  color: #000000;
+}
+
+.dark .navbar {
+  background: rgba(255,255,255,0.8);
+}
+
+.dark .card {
+  background: #ddd;
+  color: #000;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .parallax h1 {
+    font-size: 3rem;
+  }
+
+  .navbar ul {
+    display: none;
+  }
+}
